@@ -37,7 +37,7 @@ A [Copier](https://copier.readthedocs.io/) template for Python projects with opi
 Make sure all the requirements are met. Copier and copier-related dependencies can be installed using
 
 ```bash
-uv tool install "copier>=9" --with "copier-template-extensions==0.3.3"
+uv tool install "copier>=9" --with "copier-template-extensions==0.3.4" --with "json5==0.17.3"
 ```
 
 ## Usage

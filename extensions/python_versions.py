@@ -1,15 +1,15 @@
-import json
 from pathlib import Path
 from typing import Any
 
+import json5
 from jinja2.ext import Extension
 from packaging.version import InvalidVersion, Version
 
 __all__ = ("PythonVersionsExtension",)
 
 
-python_versions = Path(__file__).resolve().parent / "python_versions.json"
-python_versions = json.loads(python_versions.read_text())
+python_versions = Path(__file__).resolve().parent / "python_versions.json5"
+python_versions = json5.loads(python_versions.read_text())
 
 
 class PythonVersionsExtension(Extension):
