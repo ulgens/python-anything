@@ -12,26 +12,26 @@ repos:
       - id: trailing-whitespace
 
   - repo: https://github.com/tox-dev/pyproject-fmt
-    rev: v2.28.0
+    rev: v2.31.2
     hooks:
       - id: pyproject-fmt
   {% if project_type == "Application" %}
 
   - repo: https://github.com/astral-sh/uv-pre-commit
-    rev: 0.12.5
+    rev: 0.13.10
     hooks:
       - id: uv-lock
   {% endif %}
   {% if use_ty %}
 
   - repo: https://github.com/astral-sh/ty-pre-commit
-    rev: v0.0.73
+    rev: v0.0.112
     hooks:
       - id: ty
   {% endif %}
 
   - repo: https://github.com/astral-sh/ruff-pre-commit
-    rev: v0.16.4
+    rev: v0.17.6
     hooks:
       - id: ruff-check
         args: ["--fix", "--show-fixes"]
@@ -43,7 +43,7 @@ repos:
       - id: yamlfmt
 
   - repo: https://github.com/python-jsonschema/check-jsonschema
-    rev: 0.38.0
+    rev: 0.39.0
     hooks:
       - id: check-github-workflows
       - id: check-github-workflows-require-timeout
@@ -54,7 +54,7 @@ repos:
           - pyjson5==2.0.1
 
   - repo: https://github.com/zizmorcore/zizmor-pre-commit
-    rev: v1.29.0
+    rev: v1.33.1
     hooks:
       - id: zizmor
         args: ["--no-progress", "--persona=auditor"]

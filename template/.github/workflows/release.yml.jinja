@@ -18,7 +18,7 @@ env:
   {% set latest_python = "3." ~ ((max_python_version.split('.')[-1] | int) - 1) %}
   PYTHON_VERSION: {{ latest_python }}
   # renovate: datasource=pypi depName=uv
-  UV_VERSION: 0.12.5
+  UV_VERSION: 0.13.10
 
 jobs:
   release:
@@ -37,7 +37,7 @@ jobs:
 
       {%- raw %}
       - name: Install uv ${{ env.UV_VERSION }} & Python ${{ env.PYTHON_VERSION }}
-        uses: astral-sh/setup-uv@20cfd1bf945f4377ade1205e4dbc17946fc9a30d  # v10.0.1
+        uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d  # v10.4.0
         with:
           # Purposefully disabling cache for release operations
           enable-cache: false
