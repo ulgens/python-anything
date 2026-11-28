@@ -111,13 +111,13 @@ def test_license(generated_lib: dict) -> None:
 def test_urls(generated_lib: dict) -> None:
     path = generated_lib["path"]
     github_username = generated_lib["answers"]["github_username"]
-    package_name = generated_lib["answers"]["package_name"]
+    project_name = generated_lib["answers"]["project_name"]
 
     content = (path / "pyproject.toml").read_text(encoding="utf-8")
 
-    assert f'Homepage = "https://github.com/{github_username}/{package_name}"' in content
-    assert f'Source = "https://github.com/{github_username}/{package_name}"' in content
-    assert f'Issues = "https://github.com/{github_username}/{package_name}/issues"' in content
+    assert f'Homepage = "https://github.com/{github_username}/{project_name}"' in content
+    assert f'Source = "https://github.com/{github_username}/{project_name}"' in content
+    assert f'Issues = "https://github.com/{github_username}/{project_name}/issues"' in content
 
 
 def test_uv_lock_gitignore(generated_lib: dict) -> None:
