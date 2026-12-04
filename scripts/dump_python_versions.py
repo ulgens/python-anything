@@ -1,9 +1,9 @@
-"""Fetch known Python 3.x releases from python.org and dump as JSON."""
+"""Fetch known Python 3.x releases from python.org and dump as JSON5."""
 
-import json
 from pathlib import Path
 
 import httpx
+import json5
 from packaging.version import Version
 
 __all__ = ("dump_python_versions",)
@@ -36,13 +36,15 @@ def dump_python_versions():
             latest = version
 
     releases.sort(key=Version)
-    result = json.dumps(
+    result = json5.dumps(
         {"releases": releases, "latest_version": latest},
         indent=4,
+        quote_keys=True,
+        trailing_commas=False,
     )
     result = result + "\n"
 
-    output_file = BASE_DIR / "extensions" / "python_versions.json"
+    output_file = BASE_DIR / "extensions" / "python_versions.json5"
     output_file.write_text(result)
 
     print(f"Wrote {len(releases)} versions to {output_file}")  # noqa: T201

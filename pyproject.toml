@@ -17,6 +17,7 @@ classifiers = [
 ]
 dependencies = [
     "copier-template-extensions==0.3.4",
+    "json5==0.17.3",
 ]
 
 [dependency-groups]
